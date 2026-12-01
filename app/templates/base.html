@@ -1,0 +1,10 @@
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or "SAMS" }}</title><link rel="stylesheet" href="/static/style.css"></head><body>
+{% if user %}<aside class="sidebar"><div class="brand"><span class="brandmark">S</span><div><b>SAMS</b><small>Shift Allowance Management</small></div></div>
+<nav><a href="/dashboard">▦ Dashboard</a><a href="/roster">▤ Shift roster</a><a href="/leave">◷ Leave records</a>{% if user.role=="HR/Admin" %}<a href="/imports">⇧ Data imports</a>{% endif %}</nav>
+<div class="sidebottom"><span>{{ user.name }}</span><small>{{ user.role }}</small><a href="/logout">Sign out ↗</a></div></aside>{% endif %}
+<main class="{% if user %}main{% else %}authmain{% endif %}">
+{% if user %}<header class="topbar"><div><span class="eyebrow">CENTRALISED WORKSPACE</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="profile"><span class="avatar">{{ user.name[:1] }}</span><div><b>{{ user.name }}</b><small>{{ user.role }}</small></div></div></header>{% endif %}
+{% block content %}{% endblock %}
+<footer>© 2026 SAMS · Shift Allowance Management System</footer></main></body></html>

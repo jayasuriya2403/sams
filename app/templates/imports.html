@@ -1,0 +1,7 @@
+
+{% extends "base.html" %}{% block heading %}Data imports{% endblock %}{% block content %}
+<div class="notice"><b>Import source files</b><p>Upload .xlsx or .csv files. Existing employee/date rows are updated; new rows are inserted. Download the sample templates in the project’s <code>sample_data</code> folder.</p></div>
+{% if message %}<div class="alert success">{{message}}</div>{% endif %}{% if error %}<div class="alert danger">{{error}}</div>{% endif %}
+<div class="importgrid">{% for kind,label,desc in [("employees","Employee master","EmployeeID, EmployeeName, Username, Role"),("roster","Shift roster","EmployeeID, EmployeeName, Date, ShiftType"),("attendance","Attendance","EmployeeID, Date, Login, Logout, Status"),("leave","Leave records","EmployeeID, LeaveType, Date"),("holidays","Holiday calendar","Date, HolidayName")] %}<section class="panel importcard"><div class="uploadicon">⇧</div><h2>{{label}}</h2><p>{{desc}}</p><form method="post" enctype="multipart/form-data" action="/imports/{{kind}}"><input type="file" name="file" accept=".xlsx,.xls,.csv" required><button class="btn primary full">Upload {{label}}</button></form></section>{% endfor %}</div>
+<div class="notice"><b>Allowance rates</b><div class="rates"><span>Night shift <b>₹600</b></span><span>Morning shift <b>₹400</b></span><span>Noon shift <b>₹350</b></span></div><small>Rates are configured in app/main.py for this MVP. Confirm and configure policy rates before production.</small></div>
+{% endblock %}

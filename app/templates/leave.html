@@ -1,0 +1,2 @@
+
+{% extends "base.html" %}{% block heading %}Leave records{% endblock %}{% block content %}<section class="panel"><p class="muted">Uploaded leave records, newest first.</p><div class="tablewrap"><table><thead><tr><th>Employee ID</th><th>Date</th><th>Leave type</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{r.employee_id}}</td><td>{{r.leave_date}}</td><td>{{r.leave_type}}</td></tr>{% else %}<tr><td colspan="3" class="empty">No leave records.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
